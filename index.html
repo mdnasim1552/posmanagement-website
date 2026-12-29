@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-l="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POS Management: sales, stock and dues for your shop</title>
+<meta name="description" content="Sell, print receipts, and keep stock, dues and reports in one app, in Bangla and English. Works without internet. Free for 45 days.">
+<meta property="og:title" content="POS Management"><meta property="og:description" content="Sales, stock, dues and reports for your shop, in Bangla and English. Works without internet. Free for 45 days.">
+<link rel="icon" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --chalk: #f6f7f9; --white: #fff; --rubber: #1b2333; --soft-text: #566076; --steel: #b8c0cd; --line: #dfe3ea; --blue: #2459d6; --red: #c42f28; --green: #1d7a44; --body: Barlow, "Hind Siliguri", system-ui, sans-serif; --head: "Barlow Semi Condensed", "Hind Siliguri", system-ui, sans-serif; }
+* { box-sizing: border-box; } html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--chalk); color: var(--rubber); font: 400 1.0625rem/1.6 var(--body); }
+html[data-l=en] .bn, html[data-l=bn] .en { display: none !important; }
+html[data-l=bn] body { line-height: 1.75; }
+.in { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.12; margin: 0; text-wrap: balance; } html[data-l=bn] :is(h1, h2, h3) { line-height: 1.35; }
+h1 { font-size: clamp(2.5rem, 5.4vw, 4.1rem); letter-spacing: -.012em; } h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); } h3 { font-size: 1.35rem; }
+p { margin: 0 0 14px; } a { color: var(--blue); text-underline-offset: 3px; } :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 24px; border: 0; border-radius: 8px; background: var(--blue); color: #fff; font: 600 1.0625rem var(--body); text-decoration: none; cursor: pointer; } .btn:hover { background: #1b47b0; }
+.btn.plain { background: none; color: var(--blue); box-shadow: inset 0 0 0 2px var(--blue); } .btn.plain:hover { background: #e6edff; } .btn[aria-disabled=true] { background: var(--steel); cursor: not-allowed; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+
+header { position: sticky; top: 0; z-index: 5; background: var(--chalk); border-bottom: 1px solid var(--line); } header .in { display: flex; align-items: center; gap: 26px; min-height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; font: 700 1.3rem var(--head); color: inherit; text-decoration: none; margin-right: auto; } .logo svg { width: 34px; height: 34px; }
+header nav { display: flex; gap: 22px; } header nav a { color: inherit; text-decoration: none; font-weight: 500; } header nav a:hover { text-decoration: underline; }
+.lang { min-height: 40px; padding: 6px 16px; border: 1.5px solid var(--steel); border-radius: 8px; background: none; color: inherit; font: 600 1rem var(--body); cursor: pointer; }
+
+.hero { overflow: hidden; } .hero .in { display: grid; grid-template-columns: 1fr 1.08fr; gap: 40px; align-items: center; padding-top: 56px; padding-bottom: 64px; } .hero p { font-size: 1.2rem; max-width: 34em; margin: 20px 0 26px; } .hero .small { font-size: 1rem; color: var(--soft-text); margin: 18px 0 0; }
+.till { margin: 0 -14vw 0 0; } .till img { display: block; width: 100%; height: auto; border-radius: 12px; border: 8px solid var(--rubber); background: var(--white); }
+
+.what { background: var(--white); border-block: 1px solid var(--line); } .what .in { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 72px; padding-top: 64px; padding-bottom: 68px; } .what h2 { font-size: 2rem; margin-bottom: 14px; }
+.what ul { list-style: none; margin: 0; padding: 0; } .what li { padding: 12px 0; border-top: 1px solid var(--line); } .what li b { font-weight: 600; } 
+
+.buy { padding-top: 72px; padding-bottom: 76px; } .buy > p { max-width: 42em; margin-top: 12px; } .country { display: inline-flex; gap: 0; margin: 10px 0 34px; border-radius: 8px; box-shadow: inset 0 0 0 1.5px var(--steel); } .country button { min-height: 46px; padding: 8px 20px; border: 0; border-radius: 8px; background: none; color: inherit; font: 600 1rem var(--body); cursor: pointer; } .country button[aria-pressed=true] { background: var(--rubber); color: #fff; }
+ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; } .steps > li { counter-increment: s; display: grid; grid-template-columns: 58px 1fr; padding: 30px 0; border-top: 1px solid var(--line); } .steps > li::before { content: counter(s); font: 700 2.2rem/1 var(--head); color: var(--steel); } .steps h3 { margin-bottom: 14px; }
+/* Packages as receipts, torn off at the bottom like the one in the app's icon. */
+.plates { display: flex; flex-wrap: wrap; gap: 20px; } .plate { flex: 0 1 220px; display: grid; justify-items: start; align-content: start; gap: 2px; padding: 22px 22px 34px; border: 0; background: var(--white); color: inherit; font-family: var(--body); text-align: left; cursor: pointer; border-top: 8px solid var(--steel); --z: 12px; -webkit-mask: linear-gradient(#000 0 0) top/100% calc(100% - var(--z)) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 0 90deg, #0000 0) bottom/calc(2*var(--z)) var(--z) repeat-x; mask: linear-gradient(#000 0 0) top/100% calc(100% - var(--z)) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 0 90deg, #0000 0) bottom/calc(2*var(--z)) var(--z) repeat-x; }
+.plate span { font-weight: 600; font-size: 1.05rem; } .plate b { font: 700 2.1rem/1.2 var(--head); } .plate small { font-size: 1rem; color: var(--soft-text); } .plate small + small { color: var(--green); font-weight: 600; } .plate[aria-checked=true] { background: var(--rubber); color: #fff; border-top-color: var(--blue); } .plate[aria-checked=true] small { color: #cfd6e2; } .plate[aria-checked=true] small + small { color: #8fe0b1; } .plate:focus-visible { outline: none; border-top-color: var(--blue); } .plate:focus-visible b { text-decoration: underline; text-decoration-thickness: 3px; }
+.chosen { margin: 26px 0 0; font-weight: 600; }
+dl.pay { margin: 0; max-width: 620px; } .pay div { display: grid; grid-template-columns: 170px 1fr auto; gap: 6px 14px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); } .pay div:first-child { border: 0; } .pay dt { color: var(--soft-text); } .pay dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; } .copy { min-height: 38px; padding: 4px 12px; border: 0; background: none; color: var(--blue); font: 600 1rem var(--body); cursor: pointer; border-radius: 6px; } .copy:hover { background: #e6edff; }
+.ways { display: flex; gap: 10px; margin-bottom: 14px; } .ways button { min-height: 44px; padding: 6px 18px; border: 1.5px solid var(--steel); border-radius: 8px; background: none; color: inherit; font: 600 1rem var(--body); cursor: pointer; } .ways button[aria-pressed=true] { border-color: var(--blue); background: #e6edff; color: #163a94; }
+.hint { color: var(--soft-text); max-width: 40em; margin: 12px 0 0; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; max-width: 620px; margin-bottom: 18px; } .fields label { font-weight: 600; } .fields input { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 9px 14px; border: 1.5px solid #858fa1; border-radius: 8px; background: var(--white); color: inherit; font: 400 1.0625rem var(--body); } .fields small { display: block; font-weight: 400; color: var(--soft-text); margin-top: 4px; } .fields .bad { color: var(--red); }
+pre { max-width: 620px; margin: 0 0 18px; padding: 16px 18px; border-left: 4px solid var(--steel); background: var(--white); font: 400 1rem/1.6 var(--body); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.ask { background: var(--white); border-top: 1px solid var(--line); } .ask .in { padding-top: 60px; padding-bottom: 64px; max-width: 820px; margin-left: max(0px, calc(50% - 560px)); } details { border-top: 1px solid var(--line); } details:first-of-type { margin-top: 22px; } summary { padding: 15px 0; font-weight: 600; cursor: pointer; } details p { max-width: 44em; }
+footer { background: var(--rubber); color: #e9ecf2; } footer .in { display: flex; flex-wrap: wrap; gap: 10px 34px; padding-top: 34px; padding-bottom: 40px; } footer a { color: #fff; } footer p { margin: 0; flex-basis: 100%; color: #b6bfce; }
+.told { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 11px 20px; border-radius: 8px; background: var(--rubber); color: #fff; font-weight: 600; } .told:empty { display: none; }
+@media (max-width: 860px) { .hero .in, .what .in { grid-template-columns: 1fr; } .hero .in { padding-top: 34px; } .till { margin: 0; } header nav { display: none; } .what .in { gap: 44px; } .steps > li { grid-template-columns: 1fr; gap: 12px; } .plate { flex: 1 1 100%; } .fields { grid-template-columns: 1fr; } .pay div { grid-template-columns: 1fr auto; } .pay dt { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="#top"><img src="images/icon.png" width="34" height="34" alt="">POS Management</a>
+  <nav><a href="#what"><span class="en">What it does</span><span class="bn">কী কী করে</span></a><a href="#licence"><span class="en">Licence and prices</span><span class="bn">লাইসেন্স ও দাম</span></a><a href="#questions"><span class="en">Questions</span><span class="bn">প্রশ্ন</span></a></nav>
+  <button type="button" class="lang" id="lang"><span class="en" lang="bn">বাংলা</span><span class="bn" lang="en">English</span></button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="in">
+  <div>
+    <h1><span class="en">Sales, stock and dues of your shop in one app</span><span class="bn">দোকানের বিক্রি, স্টক ও বাকি, সব এক অ্যাপে</span></h1>
+    <p><span class="en">Scan, sell and print the receipt. Stock goes down by itself, dues are written down, and at the end of the day you see what you earned.</span><span class="bn">স্ক্যান করুন, বিক্রি করুন, রসিদ দিন। স্টক নিজেই কমে, বাকি লেখা থাকে, আর দিন শেষে দেখেন কত আয় হলো।</span></p>
+    <div class="acts"><a class="btn" data-wa="app"><span class="en">Ask for the app on WhatsApp</span><span class="bn">WhatsApp-এ অ্যাপটি চান</span></a><a class="btn plain" href="#licence"><span class="en">See the prices</span><span class="bn">দাম দেখুন</span></a></div>
+    <p class="small"><span class="en">Free for 45 days, with everything in it. For Android, Windows and the browser.</span><span class="bn">45 দিন সবকিছু বিনামূল্যে। Android, Windows ও ব্রাউজারে চলে।</span></p>
+  </div>
+  <figure class="till"><img src="images/pos.jpg" width="1600" height="697" alt="The sales screen: products with prices and stock on the left, the cart and the total on the right"></figure>
+</div></section>
+
+<section class="what" id="what"><div class="in">
+  <div><h2><span class="en">At the counter</span><span class="bn">কাউন্টারে</span></h2>
+    <ul>
+      <li><span class="en"><b>Barcodes</b> with a scanner, or with the camera of the phone</span><span class="bn"><b>বারকোড</b>, স্ক্যানার বা ফোনের ক্যামেরা দিয়ে</span></li>
+      <li><span class="en"><b>Cash, card, mobile banking or due</b>, also split over several</span><span class="bn"><b>নগদ, কার্ড, মোবাইল ব্যাংকিং বা বাকি</b>, একসঙ্গে কয়েকভাবেও</span></li>
+      <li><span class="en"><b>Receipts</b> printed, or sent by SMS and email</span><span class="bn"><b>রসিদ</b> প্রিন্ট করে, অথবা SMS ও ইমেইলে</span></li>
+      <li><span class="en"><b>Returns, quotations and held sales</b> without losing count</span><span class="bn"><b>ফেরত, কোটেশন ও স্থগিত বিক্রি</b>, হিসাব ঠিক রেখে</span></li>
+      <li><span class="en"><b>Works without internet</b>, the data is on your own device</span><span class="bn"><b>ইন্টারনেট ছাড়াও চলে</b>, তথ্য থাকে আপনার নিজের ডিভাইসে</span></li>
+    </ul></div>
+  <div><h2><span class="en">Behind the counter</span><span class="bn">হিসাবের খাতায়</span></h2>
+    <ul>
+      <li><span class="en"><b>Stock</b>: what is running out, and what expires soon</span><span class="bn"><b>স্টক</b>: কী ফুরিয়ে আসছে, কোনটির মেয়াদ শেষ হচ্ছে</span></li>
+      <li><span class="en"><b>Dues</b> of customers, and what you owe suppliers</span><span class="bn"><b>বাকি</b>: গ্রাহকের কাছে কত পাবেন, সরবরাহকারী কত পাবেন</span></li>
+      <li><span class="en"><b>Reports</b>: sales, profit, expenses and the end of the day</span><span class="bn"><b>রিপোর্ট</b>: বিক্রি, লাভ, খরচ ও দিনশেষের হিসাব</span></li>
+      <li><span class="en"><b>Staff</b> with their own sign-in, each sees only what they need</span><span class="bn"><b>কর্মচারী</b>, প্রত্যেকের নিজের লগইন, যার যা দরকার শুধু তা-ই দেখেন</span></li>
+      <li><span class="en"><b>Help that listens</b>: ask or tell it by voice, in Bangla and English</span><span class="bn"><b>হেল্প</b>, মুখে বললেও বোঝে, বাংলা ও ইংরেজিতে</span></li>
+    </ul></div>
+</div></section>
+
+<section class="in buy" id="licence">
+  <h2><span class="en">Licence and prices</span><span class="bn">লাইসেন্স ও দাম</span></h2>
+  <p><span class="en">After the 45 free days you need a licence to go on selling. Each package has all features, updates and support. One licence is for one shop, with every till that uses the same database.</span><span class="bn">বিনামূল্যের 45 দিনের পর বিক্রি চালিয়ে যেতে লাইসেন্স লাগে। প্রতিটি প্যাকেজে সব সুবিধা, আপডেট ও সাপোর্ট আছে। একটি লাইসেন্স একটি দোকানের জন্য, একই ডেটাবেসের সব কাউন্টারসহ।</span></p>
+  <div class="country" role="group" aria-label="Country"><button type="button" data-c="bd"><span class="en">Bangladesh</span><span class="bn">বাংলাদেশ</span></button><button type="button" data-c="intl"><span class="en">Other countries</span><span class="bn">অন্য দেশ</span></button></div>
+  <ol class="steps">
+    <li><div><h3><span class="en">Choose a package</span><span class="bn">প্যাকেজ বাছুন</span></h3><div class="plates" id="plates" role="radiogroup" aria-label="Package"></div><p class="chosen" id="chosen" aria-live="polite"></p></div></li>
+    <li><div><h3 id="paytitle"></h3><div class="ways" id="ways"></div><dl class="pay" id="pay"></dl><p class="hint" id="payhint"></p></div></li>
+    <li><div><h3><span class="en">Send the request</span><span class="bn">অনুরোধ পাঠান</span></h3>
+      <div class="fields">
+        <label><span class="en">Shop name</span><span class="bn">দোকানের নাম</span><input id="name" autocomplete="organization" maxlength="80"></label>
+        <label><span class="en">Shop ID</span><span class="bn">শপ আইডি</span><input id="shop" placeholder="PM-XXXX-XXXX" maxlength="12" autocapitalize="characters" autocomplete="off"><small id="shophint"><span class="en">In the app: Administration, then Licence</span><span class="bn">অ্যাপে: অ্যাডমিনিস্ট্রেশন, তারপর লাইসেন্স</span></small></label>
+        <label><span class="en">Server ID</span><span class="bn">সার্ভার আইডি</span><input id="server" placeholder="SV-XXXX-XXXX" maxlength="12" autocapitalize="characters" autocomplete="off"><small id="serverhint"><span class="en">On the same page, below the Shop ID</span><span class="bn">একই পাতায়, শপ আইডির নিচে</span></small></label>
+        <label><span class="en">Transaction ID</span><span class="bn">ট্রানজেকশন আইডি</span><input id="trx" maxlength="40" autocomplete="off"></label>
+      </div>
+      <pre id="request"></pre>
+      <div class="acts"><a class="btn" id="wa" target="_blank" rel="noopener"><span class="en">Send on WhatsApp</span><span class="bn">WhatsApp-এ পাঠান</span></a><a class="btn plain" id="mail"><span class="en">Send by email</span><span class="bn">ইমেইলে পাঠান</span></a><button type="button" class="btn plain" id="copyall"><span class="en">Copy</span><span class="bn">কপি করুন</span></button></div>
+      <p class="hint"><span class="en">Attach the screenshot of the payment or the bank's receipt. This page sends nothing by itself and keeps nothing.</span><span class="bn">টাকা পাঠানোর স্ক্রিনশট বা ব্যাংকের রসিদ সঙ্গে দিন। এই পাতা নিজে কিছু পাঠায় না, কিছু রাখেও না।</span></p></div></li>
+    <li><div><h3><span class="en">Enter the key in the app</span><span class="bn">অ্যাপে কী বসান</span></h3><p><span class="en">After the payment is checked, your licence key comes back the same way. In the app open Administration, then Licence, paste the whole key and press Save licence key.</span><span class="bn">টাকা যাচাইয়ের পর লাইসেন্স কী একইভাবে ফিরে আসে। অ্যাপে অ্যাডমিনিস্ট্রেশন, তারপর লাইসেন্স খুলুন, পুরো কী বসিয়ে সেভ করুন।</span></p></div></li>
+  </ol>
+</section>
+
+<section class="ask" id="questions"><div class="in">
+  <h2><span class="en">Questions</span><span class="bn">প্রশ্ন</span></h2>
+  <details><summary><span class="en">What happens when a licence ends?</span><span class="bn">লাইসেন্স শেষ হলে কী হয়?</span></summary><p><span class="en">Nothing is deleted. Everything works for 7 more days. After that you can still see your sales, reports and history and make backups, and you sell again as soon as you enter a new key.</span><span class="bn">কিছু মুছে যায় না। আরও 7 দিন সবকিছু চলে। এরপরও বিক্রি, রিপোর্ট ও ইতিহাস দেখা যায়, ব্যাকআপও নেওয়া যায়। নতুন কী দিলেই আবার বিক্রি করা যায়।</span></p></details>
+  <details><summary><span class="en">Does a licence work on a new phone or computer?</span><span class="bn">নতুন ফোন বা কম্পিউটারে কি লাইসেন্স চলবে?</span></summary><p><span class="en">A key belongs to one shop and to the device that holds its data. Restore your backup on the new device: it works for 7 days, and in that time you ask us for a key for the new Server ID.</span><span class="bn">একটি কী একটি দোকানের এবং যে ডিভাইসে তথ্য আছে তার জন্য। নতুন ডিভাইসে ব্যাকআপ ফিরিয়ে আনুন: 7 দিন চলবে, এর মধ্যে নতুন সার্ভার আইডির জন্য আমাদের কাছে কী চেয়ে নিন।</span></p></details>
+  <details><summary><span class="en">Does it need internet?</span><span class="bn">ইন্টারনেট কি লাগবে?</span></summary><p><span class="en">No, selling and reports work without it. SMS, email, the AI and a server outside your shop need a connection.</span><span class="bn">না, বিক্রি ও রিপোর্ট ইন্টারনেট ছাড়াই চলে। SMS, ইমেইল, এআই ও দোকানের বাইরের সার্ভারের জন্য সংযোগ লাগে।</span></p></details>
+  <details><summary><span class="en">Who can see my data?</span><span class="bn">আমার তথ্য কে দেখতে পারে?</span></summary><p><span class="en">It is on your own device or on your shop's own server. The <a href="privacy.html">privacy policy</a> says exactly what leaves it.</span><span class="bn">তথ্য থাকে আপনার নিজের ডিভাইসে বা দোকানের নিজের সার্ভারে। কী কী বাইরে যায় তা <a href="privacy.html">গোপনীয়তা নীতিতে</a> (ইংরেজি) লেখা আছে।</span></p></details>
+  <details><summary><span class="en">Who makes POS Management?</span><span class="bn">POS Management কে তৈরি করেন?</span></summary><p><span class="en">Md. Nasim Uddin, an experienced software developer in Dhaka, Bangladesh, with more than 5 years of experience. You can write to him on WhatsApp or by email.</span><span class="bn">মো. নাসিম উদ্দিন, ঢাকার একজন অভিজ্ঞ সফটওয়্যার ডেভেলপার, 5 বছরের বেশি অভিজ্ঞতা। তাঁকে WhatsApp বা ইমেইলে লিখতে পারেন।</span></p></details>
+</div></section>
+</main>
+
+<footer><div class="in"><a data-wa="hello">WhatsApp</a><a id="fmail"></a><a id="fphone"></a><a href="privacy.html"><span class="en">Privacy policy</span><span class="bn">গোপনীয়তা নীতি</span></a><a href="terms.html"><span class="en">Terms of use</span><span class="bn">ব্যবহারের শর্ত</span></a><p><span class="en">Made by Md. Nasim Uddin, a software developer with more than 5 years of experience.</span><span class="bn">তৈরি করেছেন মো. নাসিম উদ্দিন, 5 বছরের বেশি অভিজ্ঞ সফটওয়্যার ডেভেলপার।</span> © 2026</p></div></footer>
+<div class="told" id="told" role="status"></div>
+
+<script>
+// Prices and payment details: the same as in PosManagement.Core/Services/LicensePlans.cs and SellerContact.cs (a test compares them).
+const PRICES = { bd: [[1, 500], [12, 5000], [60, 25000]], intl: [[3, 59], [12, 190], [60, 750]] };
+const PHONE = '+8801760091552', WHATSAPP = '+8801760091552', EMAIL = 'md.nasim1552@gmail.com';
+const PAY = {
+  'bKash': [['bKash number', '+8801760091552', 1]],
+  'Bank transfer': [['Bank', 'Dutch-Bangla Bank PLC'], ['Account name', 'MD. NASIM UDDIN'], ['Account number', '2111580010444', 1], ['Branch', 'Pallabi'], ['Routing number', '090263581', 1]],
+  'International bank transfer': [['Bank', 'STANDARD CHARTERED BANK'], ['Account name', 'MD NASIM UDDIN'], ['Account number', '18009239801', 1], ['SWIFT code', 'SCBLBDDX', 1], ['Branch', 'Gulshan'], ['Bank address', '67 Gulshan Avenue, Dhaka 1212, Bangladesh', 1]],
+};
+const BN = { 'bKash': 'বিকাশ', 'Bank transfer': 'ব্যাংক ট্রান্সফার', 'International bank transfer': 'আন্তর্জাতিক ব্যাংক ট্রান্সফার', 'bKash number': 'বিকাশ নম্বর', 'Bank': 'ব্যাংক', 'Account name': 'অ্যাকাউন্টের নাম', 'Account number': 'অ্যাকাউন্ট নম্বর', 'Branch': 'শাখা', 'Routing number': 'রাউটিং নম্বর', 'SWIFT code': 'SWIFT কোড', 'Bank address': 'ব্যাংকের ঠিকানা', 'Copy': 'কপি করুন',
+  1: '1 মাস', 3: '3 মাস', 12: '1 বছর', 60: '5 বছর' }, EN = { 1: '1 month', 3: '3 months', 12: '1 year', 60: '5 years' };
+const HINT = { bKash: ['In the bKash app: Send Money, the number, the amount, your PIN.', 'বিকাশ অ্যাপে: সেন্ড মানি, নম্বর, টাকার পরিমাণ, আপনার পিন।'], 'Bank transfer': ["Write your shop's name as the reference.", 'রেফারেন্সে দোকানের নাম লিখুন।'],
+  'International bank transfer': ["Choose that you pay all the fees (OUR), so the full amount arrives. Your bank's fee comes on top.", 'সব খরচ আপনি দেবেন (OUR) বাছুন, যাতে পুরো টাকা পৌঁছায়। আপনার ব্যাংকের খরচ আলাদা।'] };
+const $ = id => document.getElementById(id), esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const remembered = k => { try { return localStorage.getItem(k); } catch { return null; } }, remember = (k, v) => { try { localStorage.setItem(k, v); } catch { } };
+const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+let lang = remembered('lang') || (/^bn/.test(navigator.language) ? 'bn' : 'en'), country = /Dhaka/.test(zone) ? 'bd' : 'intl', at = 1, way = 'bKash';
+const t = x => lang === 'bn' ? BN[x] ?? x : EN[x] ?? x, money = n => (country === 'bd' ? '৳' : 'US$') + n.toLocaleString('en-US');
+const wa = text => `https://wa.me/${WHATSAPP.slice(1)}?text=${encodeURIComponent(text)}`;
+const id = x => $(x).value.trim().toUpperCase(), good = (x, start) => new RegExp(`^${start}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$`).test(id(x));
+
+// The first lines are the ones the Licence Manager reads (Paste renewal request).
+function text() {
+  const [months, price] = PRICES[country][at];
+  return `POS Management licence\nShop: ${$('name').value.trim() || '-'}\nShop ID: ${id('shop') || '-'}\nServer ID: ${id('server') || '-'}\nPackage: ${EN[months]}, ${money(price)}\nPaid by: ${way}\nTransaction ID: ${$('trx').value.trim() || '-'}\nProof of payment: attached`;
+}
+function request() {
+  const x = text(); $('request').textContent = x; $('wa').href = wa(x); $('mail').href = `mailto:${EMAIL}?subject=${encodeURIComponent('POS Management licence, ' + (id('shop') || 'request'))}&body=${encodeURIComponent(x)}`;
+  for (const [x, start] of [['shop', 'PM'], ['server', 'SV']]) $(x + 'hint').classList.toggle('bad', $(x).value.length > 11 && !good(x, start));
+}
+function show() {
+  document.documentElement.dataset.l = document.documentElement.lang = lang;
+  if (!(country === 'bd' ? ['bKash', 'Bank transfer'] : ['International bank transfer']).includes(way)) way = country === 'bd' ? 'bKash' : 'International bank transfer';
+  document.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === country));
+  const all = PRICES[country], rate = all[0][1] / all[0][0];
+  $('plates').innerHTML = all.map(([m, p], i) => { const each = money(Math.round(p / m)), save = Math.round(rate * m - p);
+    return `<button type="button" class="plate" role="radio" aria-checked="${i === at}" data-i="${i}"><span>${t(m)}</span><b>${money(p)}</b><small>${m === 1 ? '&nbsp;' : lang === 'bn' ? `মাসে ${each}` : `${each} a month`}</small>${save > 0 ? `<small>${lang === 'bn' ? `${money(save)} সাশ্রয়` : `save ${money(save)}`}</small>` : ''}</button>`; }).join('');
+  const [months, price] = all[at]; $('chosen').textContent = lang === 'bn' ? `বেছেছেন: ${t(months)}, ${money(price)}` : `Chosen: ${t(months)}, ${money(price)}`;
+  $('paytitle').textContent = lang === 'bn' ? `${money(price)} পরিশোধ করুন` : `Pay ${money(price)}`;
+  $('ways').innerHTML = country === 'bd' ? ['bKash', 'Bank transfer'].map(w => `<button type="button" data-w="${w}" aria-pressed="${w === way}">${t(w)}</button>`).join('') : '';
+  $('pay').innerHTML = PAY[way].map(([l, v, c]) => `<div><dt>${t(l)}</dt><dd>${esc(v)}</dd>${c ? `<button type="button" class="copy" data-copy="${esc(v)}" aria-label="${t('Copy')} ${t(l)}">${t('Copy')}</button>` : ''}</div>`).join('');
+  $('payhint').textContent = HINT[way][+(lang === 'bn')]; request();
+}
+let telling;
+function tell(x) { $('told').textContent = x; clearTimeout(telling); telling = setTimeout(() => $('told').textContent = '', 2200); }
+async function copy(x) { try { await navigator.clipboard.writeText(x); tell(lang === 'bn' ? 'কপি হয়েছে' : 'Copied'); } catch { tell(lang === 'bn' ? 'কপি করা যায়নি। লেখাটি নিজে বেছে নিন।' : 'Could not copy. Select the text by hand.'); } }
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'lang') { lang = lang === 'en' ? 'bn' : 'en'; remember('lang', lang); show(); }
+  else if (b.dataset.c) { country = b.dataset.c; show(); } else if (b.dataset.w) { way = b.dataset.w; show(); }
+  else if (b.dataset.i) { at = +b.dataset.i; show(); $('plates').children[at].focus({ preventScroll: true }); }
+  else if (b.dataset.copy) copy(b.dataset.copy); else if (b.id === 'copyall') copy(text()); });
+document.addEventListener('input', request);
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa === 'app' ? 'Hello, I would like to try the POS Management app.' : 'Hello'); a.target = '_blank'; a.rel = 'noopener'; });
+$('fmail').href = 'mailto:' + ($('fmail').textContent = EMAIL); $('fphone').href = 'tel:' + ($('fphone').textContent = PHONE); show();
+</script>
+</body>
+</html>
