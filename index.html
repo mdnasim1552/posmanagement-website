@@ -159,8 +159,8 @@ footer { background: var(--rubber); color: #e9ecf2; } footer .in { display: flex
 <div class="told" id="told" role="status"></div>
 
 <script>
-// Prices and payment details: the same as in PosManagement.Core/Services/LicensePlans.cs and SellerContact.cs (a test compares them).
-const PRICES = { bd: [[1, 500], [12, 5000], [60, 25000]], intl: [[3, 59], [12, 190], [60, 750]] };
+// Prices ([months, price]; 0 months: for life) and payment details: the same as in PosManagement.Core/Services/LicensePlans.cs and SellerContact.cs (a test compares them).
+const PRICES = { bd: [[1, 500], [12, 5000], [60, 25000], [0, 50000]], intl: [[3, 59], [12, 190], [60, 750], [0, 1200]] };
 const PHONE = '+8801760091552', WHATSAPP = '+8801760091552', EMAIL = 'md.nasim1552@gmail.com';
 const PAY = {
   'bKash': [['bKash number', '+8801760091552', 1]],
@@ -168,7 +168,7 @@ const PAY = {
   'International bank transfer': [['Bank', 'STANDARD CHARTERED BANK'], ['Account name', 'MD NASIM UDDIN'], ['Account number', '18009239801', 1], ['SWIFT code', 'SCBLBDDX', 1], ['Branch', 'Gulshan'], ['Bank address', '67 Gulshan Avenue, Dhaka 1212, Bangladesh', 1]],
 };
 const BN = { 'bKash': 'বিকাশ', 'Bank transfer': 'ব্যাংক ট্রান্সফার', 'International bank transfer': 'আন্তর্জাতিক ব্যাংক ট্রান্সফার', 'bKash number': 'বিকাশ নম্বর', 'Bank': 'ব্যাংক', 'Account name': 'অ্যাকাউন্টের নাম', 'Account number': 'অ্যাকাউন্ট নম্বর', 'Branch': 'শাখা', 'Routing number': 'রাউটিং নম্বর', 'SWIFT code': 'SWIFT কোড', 'Bank address': 'ব্যাংকের ঠিকানা', 'Copy': 'কপি করুন',
-  1: '1 মাস', 3: '3 মাস', 12: '1 বছর', 60: '5 বছর' }, EN = { 1: '1 month', 3: '3 months', 12: '1 year', 60: '5 years' };
+  1: '1 মাস', 3: '3 মাস', 12: '1 বছর', 60: '5 বছর', 0: 'আজীবন' }, EN = { 1: '1 month', 3: '3 months', 12: '1 year', 60: '5 years', 0: 'Lifetime' };
 const HINT = { bKash: ['In the bKash app: Send Money, the number, the amount, your PIN.', 'বিকাশ অ্যাপে: সেন্ড মানি, নম্বর, টাকার পরিমাণ, আপনার পিন।'], 'Bank transfer': ["Write your shop's name as the reference.", 'রেফারেন্সে দোকানের নাম লিখুন।'],
   'International bank transfer': ["Choose that you pay all the fees (OUR), so the full amount arrives. Your bank's fee comes on top.", 'সব খরচ আপনি দেবেন (OUR) বাছুন, যাতে পুরো টাকা পৌঁছায়। আপনার ব্যাংকের খরচ আলাদা।'] };
 const $ = id => document.getElementById(id), esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
@@ -194,7 +194,7 @@ function show() {
   document.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === country));
   const all = PRICES[country], rate = all[0][1] / all[0][0];
   $('plates').innerHTML = all.map(([m, p], i) => { const each = money(Math.round(p / m)), save = Math.round(rate * m - p);
-    return `<button type="button" class="plate" role="radio" aria-checked="${i === at}" data-i="${i}"><span>${t(m)}</span><b>${money(p)}</b><small>${m === 1 ? '&nbsp;' : lang === 'bn' ? `মাসে ${each}` : `${each} a month`}</small>${save > 0 ? `<small>${lang === 'bn' ? `${money(save)} সাশ্রয়` : `save ${money(save)}`}</small>` : ''}</button>`; }).join('');
+    return `<button type="button" class="plate" role="radio" aria-checked="${i === at}" data-i="${i}"><span>${t(m)}</span><b>${money(p)}</b><small>${m === 0 ? (lang === 'bn' ? 'একবার দিলেই হয়' : 'one payment') : m === 1 ? '&nbsp;' : lang === 'bn' ? `মাসে ${each}` : `${each} a month`}</small>${save > 0 ? `<small>${lang === 'bn' ? `${money(save)} সাশ্রয়` : `save ${money(save)}`}</small>` : ''}</button>`; }).join('');
   const [months, price] = all[at]; $('chosen').textContent = lang === 'bn' ? `বেছেছেন: ${t(months)}, ${money(price)}` : `Chosen: ${t(months)}, ${money(price)}`;
   $('paytitle').textContent = lang === 'bn' ? `${money(price)} পরিশোধ করুন` : `Pay ${money(price)}`;
   $('ways').innerHTML = country === 'bd' ? ['bKash', 'Bank transfer'].map(w => `<button type="button" data-w="${w}" aria-pressed="${w === way}">${t(w)}</button>`).join('') : '';
