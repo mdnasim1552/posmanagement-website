@@ -6,6 +6,7 @@
 <title>POS Management: sales, stock and dues for your shop</title>
 <meta name="description" content="Sell, print receipts, and keep stock, dues and reports in one app, in Bangla and English. Works without internet. Free for 45 days.">
 <meta property="og:title" content="POS Management"><meta property="og:description" content="Sales, stock, dues and reports for your shop, in Bangla and English. Works without internet. Free for 45 days.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://mdnasim1552.github.io/posmanagement-website/"><meta property="og:image" content="https://mdnasim1552.github.io/posmanagement-website/images/pos.jpg">
 <link rel="icon" href="images/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,6 +31,8 @@ header nav { display: flex; gap: 22px; } header nav a { color: inherit; text-dec
 
 .hero { overflow: hidden; } .hero .in { display: grid; grid-template-columns: 1fr 1.08fr; gap: 40px; align-items: center; padding-top: 56px; padding-bottom: 64px; } .hero p { font-size: 1.2rem; max-width: 34em; margin: 20px 0 26px; } .hero .small { font-size: 1rem; color: var(--soft-text); margin: 18px 0 0; }
 .till { margin: 0 -14vw 0 0; } .till img { display: block; width: 100%; height: auto; border-radius: 12px; border: 8px solid var(--rubber); background: var(--white); }
+
+.get { background: var(--white); border-top: 1px solid var(--line); } .get .in { padding-top: 60px; padding-bottom: 40px; } .get h2 + p { max-width: 42em; margin: 12px 0 22px; } .get .steps { margin-top: 34px; } .get .steps > li { padding: 22px 0; } .get .steps h3 { margin-bottom: 6px; } .get .steps p { max-width: 42em; margin: 0; } .get .hint { padding-top: 18px; }
 
 .what { background: var(--white); border-block: 1px solid var(--line); } .what .in { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 72px; padding-top: 64px; padding-bottom: 68px; } .what h2 { font-size: 2rem; margin-bottom: 14px; }
 .what ul { list-style: none; margin: 0; padding: 0; } .what li { padding: 12px 0; border-top: 1px solid var(--line); } .what li b { font-weight: 600; } 
@@ -56,7 +59,7 @@ footer { background: var(--rubber); color: #e9ecf2; } footer .in { display: flex
 <body>
 <header><div class="in">
   <a class="logo" href="#top"><img src="images/icon.png" width="34" height="34" alt="">POS Management</a>
-  <nav><a href="#what"><span class="en">What it does</span><span class="bn">কী কী করে</span></a><a href="#licence"><span class="en">Licence and prices</span><span class="bn">লাইসেন্স ও দাম</span></a><a href="#questions"><span class="en">Questions</span><span class="bn">প্রশ্ন</span></a></nav>
+  <nav><a href="#download"><span class="en">Download</span><span class="bn">ডাউনলোড</span></a><a href="#what"><span class="en">What it does</span><span class="bn">কী কী করে</span></a><a href="#licence"><span class="en">Licence and prices</span><span class="bn">লাইসেন্স ও দাম</span></a><a href="#questions"><span class="en">Questions</span><span class="bn">প্রশ্ন</span></a></nav>
   <button type="button" class="lang" id="lang"><span class="en" lang="bn">বাংলা</span><span class="bn" lang="en">English</span></button>
 </div></header>
 
@@ -65,10 +68,24 @@ footer { background: var(--rubber); color: #e9ecf2; } footer .in { display: flex
   <div>
     <h1><span class="en">Sales, stock and dues of your shop in one app</span><span class="bn">দোকানের বিক্রি, স্টক ও বাকি, সব এক অ্যাপে</span></h1>
     <p><span class="en">Scan, sell and print the receipt. Stock goes down by itself, dues are written down, and at the end of the day you see what you earned.</span><span class="bn">স্ক্যান করুন, বিক্রি করুন, রসিদ দিন। স্টক নিজেই কমে, বাকি লেখা থাকে, আর দিন শেষে দেখেন কত আয় হলো।</span></p>
-    <div class="acts"><a class="btn" data-wa="app"><span class="en">Ask for the app on WhatsApp</span><span class="bn">WhatsApp-এ অ্যাপটি চান</span></a><a class="btn plain" href="#licence"><span class="en">See the prices</span><span class="bn">দাম দেখুন</span></a></div>
+    <div class="acts"><a class="btn" data-apk href="https://github.com/mdnasim1552/posmanagement-website/releases/latest/download/POS-Mobile.apk"><span class="en">Download for Android</span><span class="bn">Android অ্যাপ ডাউনলোড করুন</span></a><a class="btn plain" data-wa="app"><span class="en">Ask us on WhatsApp</span><span class="bn">WhatsApp-এ জিজ্ঞেস করুন</span></a><a class="btn plain" href="#licence"><span class="en">See the prices</span><span class="bn">দাম দেখুন</span></a></div>
     <p class="small"><span class="en">Free for 45 days, with everything in it. For Android, Windows and the browser.</span><span class="bn">45 দিন সবকিছু বিনামূল্যে। Android, Windows ও ব্রাউজারে চলে।</span></p>
   </div>
   <figure class="till"><img src="images/pos.jpg" width="1600" height="697" alt="The sales screen: products with prices and stock on the left, the cart and the total on the right"></figure>
+</div></section>
+
+<section class="get" id="download"><div class="in">
+  <h2><span class="en">Install it on your Android phone</span><span class="bn">আপনার Android ফোনে ইনস্টল করুন</span></h2>
+  <p><span class="en">The file is about 120 MB, so use Wi-Fi if you can. It works on phones and tablets with Android 7 or newer.</span><span class="bn">ফাইলটি প্রায় 120 MB, তাই সম্ভব হলে Wi-Fi ব্যবহার করুন। Android 7 বা তার নতুন ফোন ও ট্যাবলেটে চলে।</span></p>
+  <div class="acts"><a class="btn" data-apk href="https://github.com/mdnasim1552/posmanagement-website/releases/latest/download/POS-Mobile.apk"><span class="en">Download for Android</span><span class="bn">Android অ্যাপ ডাউনলোড করুন</span></a></div>
+  <p class="hint"><span class="en">Came from Facebook and the download does not start? Open the menu (⋮) at the top, choose to open the page in Chrome or your browser, and tap Download again.</span><span class="bn">Facebook থেকে এসে ডাউনলোড শুরু হচ্ছে না? ওপরের মেনু (⋮) থেকে পাতাটি Chrome বা আপনার ব্রাউজারে খুলুন, তারপর আবার ডাউনলোড চাপুন।</span></p>
+  <ol class="steps">
+    <li><div><h3><span class="en">Open the downloaded file</span><span class="bn">ডাউনলোড হওয়া ফাইলটি খুলুন</span></h3><p><span class="en">Tap POS-Mobile.apk in the notifications, or find it in Files, under Downloads. Your phone may warn that the file is not from Google Play. That is normal: the app is not in the store yet.</span><span class="bn">নোটিফিকেশনে POS-Mobile.apk চাপুন, অথবা Files অ্যাপের Downloads-এ খুঁজুন। ফাইলটি Google Play-এর নয় বলে ফোন সতর্ক করতে পারে। এটি স্বাভাবিক, অ্যাপটি এখনো স্টোরে আসেনি।</span></p></div></li>
+    <li><div><h3><span class="en">Allow the installation once</span><span class="bn">একবার ইনস্টলের অনুমতি দিন</span></h3><p><span class="en">If the phone asks, tap Settings, turn on “Allow from this source” and go back. You can turn it off again after installing.</span><span class="bn">ফোন জানতে চাইলে Settings চাপুন, “Allow from this source” চালু করে ফিরে আসুন। ইনস্টলের পর আবার বন্ধ করে দিতে পারেন।</span></p></div></li>
+    <li><div><h3><span class="en">Tap Install, then Open</span><span class="bn">Install, তারপর Open চাপুন</span></h3><p><span class="en">If Google Play Protect offers to scan the app, let it scan.</span><span class="bn">Google Play Protect অ্যাপটি স্ক্যান করতে চাইলে স্ক্যান করতে দিন।</span></p></div></li>
+    <li><div><h3><span class="en">Create your login and start selling</span><span class="bn">নিজের লগইন তৈরি করে বিক্রি শুরু করুন</span></h3><p><span class="en">The first person becomes the administrator of the shop. The 45 free days start by themselves.</span><span class="bn">প্রথম যিনি লগইন তৈরি করেন তিনিই দোকানের অ্যাডমিন। বিনামূল্যের 45 দিন নিজে থেকেই শুরু হয়।</span></p></div></li>
+  </ol>
+  <p class="hint"><span class="en">Already have POS Mobile and the phone says “App not installed”? Do not remove the app, its data would be lost. Make a backup first and write to us on WhatsApp. For a Windows computer, ask us on WhatsApp too.</span><span class="bn">ফোনে আগে থেকেই POS Mobile আছে, আর “App not installed” দেখাচ্ছে? অ্যাপটি মুছবেন না, মুছলে তথ্য হারিয়ে যাবে। আগে ব্যাকআপ নিন, তারপর WhatsApp-এ লিখুন। Windows কম্পিউটারের জন্যও WhatsApp-এ জানান।</span></p>
 </div></section>
 
 <section class="what" id="what"><div class="in">
@@ -176,6 +193,8 @@ document.addEventListener('click', e => { const b = e.target.closest('button'); 
   else if (b.dataset.i) { at = +b.dataset.i; show(); $('plates').children[at].focus({ preventScroll: true }); }
   else if (b.dataset.copy) copy(b.dataset.copy); else if (b.id === 'copyall') copy(text()); });
 document.addEventListener('input', request);
+// A download button also shows how to install the file.
+document.querySelectorAll('.hero [data-apk]').forEach(a => a.addEventListener('click', () => $('download').scrollIntoView()));
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa === 'app' ? 'Hello, I would like to try the POS Management app.' : 'Hello'); a.target = '_blank'; a.rel = 'noopener'; });
 $('fmail').href = 'mailto:' + ($('fmail').textContent = EMAIL); $('fphone').href = 'tel:' + ($('fphone').textContent = PHONE); show();
 </script>
